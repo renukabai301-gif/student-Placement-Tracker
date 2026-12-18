@@ -333,32 +333,43 @@ class Main {
 </details>
         </div>
         
+
 <div class="card" id="quiz">
     <h3>Online Programming Quiz</h3>
     <p>Test your programming knowledge!</p>
 
-    <h4>Question 1: What is C?</h4>
+    <form id="quiz-form">
 
-    <label>
-        <input type="radio" name="q1" value="a">
-        A. Operating System
-    </label><br>
+        <h4>1. What is C?</h4>
+        <label><input type="radio" name="q1" value="a"> Operating System</label><br>
+        <label><input type="radio" name="q1" value="b"> Programming Language</label><br>
+        <label><input type="radio" name="q1" value="c"> Web Browser</label>
 
-    <label>
-        <input type="radio" name="q1" value="b">
-        B. Programming Language
-    </label><br>
+        <h4>2. Which keyword is used to define a function in Python?</h4>
+        <label><input type="radio" name="q2" value="a"> function</label><br>
+        <label><input type="radio" name="q2" value="b"> def</label><br>
+        <label><input type="radio" name="q2" value="c"> fun</label>
 
-    <label>
-        <input type="radio" name="q1" value="c">
-        C. Web Browser
-    </label><br>
+        <h4>3. Java is a ______ language.</h4>
+        <label><input type="radio" name="q3" value="a"> Programming</label><br>
+        <label><input type="radio" name="q3" value="b"> Markup</label><br>
+        <label><input type="radio" name="q3" value="c"> Styling</label>
 
-    <button onclick="checkQuiz()">Submit Quiz</button>
+        <h4>4. What does HTML stand for?</h4>
+        <label><input type="radio" name="q4" value="a"> High Text Machine Language</label><br>
+        <label><input type="radio" name="q4" value="b"> Hyper Text Markup Language</label><br>
+        <label><input type="radio" name="q4" value="c"> Home Tool Markup Language</label>
+
+        <h4>5. Which tag is used for a paragraph in HTML?</h4>
+        <label><input type="radio" name="q5" value="a"> &lt;h1&gt;</label><br>
+        <label><input type="radio" name="q5" value="b"> &lt;br&gt;</label><br>
+        <label><input type="radio" name="q5" value="c"> &lt;p&gt;</label><br><br>
+
+        <button type="button" onclick="checkQuiz()">Submit Quiz</button>
+    </form>
 
     <h4 id="quiz-result"></h4>
 </div>
-
 
         
 <div class="card" id="communication">
