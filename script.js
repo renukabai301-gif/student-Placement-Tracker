@@ -161,3 +161,30 @@ function checkQuiz() {
             "Keep practicing. You can improve!";
     }
 }
+
+let quizTime = 120;
+let quizInterval = null;
+
+function startQuizTimer() {
+    if (quizInterval !== null || quizTime <= 0) return;
+
+    quizInterval = setInterval(function () {
+        quizTime--;
+
+        let minutes = Math.floor(quizTime / 60);
+        let seconds = quizTime % 60;
+
+        document.getElementById("quiz-timer").textContent =
+            String(minutes).padStart(2, "0") + ":" +
+            String(seconds).padStart(2, "0");
+
+        if (quizTime <= 0) {
+            clearInterval(quizInterval);
+            quizInterval = null;
+            checkQuiz();
+            document.getElementById("quiz-result").textContent +=
+                " Time is up!";
+        }
+    }, 1000);
+}
+
