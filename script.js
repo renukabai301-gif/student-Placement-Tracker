@@ -16,6 +16,21 @@ function updateProgress(skill) {
         percentage + '%';
     document.getElementById(skill + '-bar').value = percentage;
     document.getElementById(skill + '-bar').value = percentage;
+    const allTasks = document.querySelectorAll('.task');
+
+const allCompleted = Array.from(allTasks).filter(
+    task => task.checked
+).length;
+
+const overallPercentage = Math.round(
+    (allCompleted / allTasks.length) * 100
+);
+
+document.getElementById('overall-progress').textContent =
+    overallPercentage + '%';
+
+document.getElementById('overall-bar').value =
+    overallPercentage;
     
 }
 
