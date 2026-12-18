@@ -121,22 +121,28 @@ function resetTimer() {
     document.getElementById("timer").textContent = "01:00";
     document.getElementById("timer-message").textContent = "";
 }
+
 function checkQuiz() {
-    const answer = document.querySelector(
-        'input[name="q1"]:checked'
-    );
+    const answers = {
+        q1: "b",
+        q2: "b",
+        q3: "a",
+        q4: "b",
+        q5: "c"
+    };
 
-    const result = document.getElementById("quiz-result");
+    let score = 0;
 
-    if (answer === null) {
-        result.textContent = "Please select an answer!";
-        return;
+    for (let question in answers) {
+        const selected = document.querySelector(
+            'input[name="' + question + '"]:checked'
+        );
+
+        if (selected && selected.value === answers[question]) {
+            score++;
+        }
     }
 
-    if (answer.value === "b") {
-        result.textContent = "Correct Answer! 🎉";
-    } else {
-        result.textContent = "Wrong Answer! Correct answer is B. Programming Language.";
-    }
+    document.getElementById("quiz-result").textContent =
+        "Your Score: " + score + " / 5";
 }
-
