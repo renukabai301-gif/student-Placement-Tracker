@@ -64,3 +64,19 @@ document.querySelectorAll('.task').forEach(task => {
 ['c', 'python', 'java', 'html', 'css'].forEach(skill => {
     updateProgress(skill);
 });
+
+function saveAnswers() {
+    localStorage.setItem("answer1", document.getElementById("answer1").value);
+    localStorage.setItem("answer2", document.getElementById("answer2").value);
+    localStorage.setItem("answer3", document.getElementById("answer3").value);
+
+    document.getElementById("save-message").textContent =
+        "Your answers have been saved successfully!";
+}
+
+window.addEventListener("DOMContentLoaded", function () {
+    document.getElementById("answer1").value = localStorage.getItem("answer1") || "";
+    document.getElementById("answer2").value = localStorage.getItem("answer2") || "";
+    document.getElementById("answer3").value = localStorage.getItem("answer3") || "";
+});
+
