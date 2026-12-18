@@ -35,8 +35,14 @@ function updateProgress(skill) {
         overallPercentage;
 }
 
-document.querySelectorAll('.task').forEach(task => {
+// Save and restore checkbox progress
+document.querySelectorAll('.task').forEach((task, index) => {
+    const key = task.dataset.skill + '-' + index;
+
+    task.checked = localStorage.getItem(key) === 'true';
+
     task.addEventListener('change', function () {
+        localStorage.setItem(key, this.checked);
         updateProgress(this.dataset.skill);
     });
 });
