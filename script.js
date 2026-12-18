@@ -14,6 +14,8 @@ function updateProgress(skill) {
 
     document.getElementById(skill + '-progress').textContent =
         percentage + '%';
+    document.getElementById(skill + '-bar').value = percentage;
+    
 }
 
 document.querySelectorAll('.task').forEach(task => {
