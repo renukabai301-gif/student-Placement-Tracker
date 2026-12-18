@@ -80,3 +80,45 @@ window.addEventListener("DOMContentLoaded", function () {
     document.getElementById("answer3").value = localStorage.getItem("answer3") || "";
 });
 
+let speakingTime = 60;
+let speakingInterval = null;
+
+function startTimer() {
+    if (speakingInterval !== null || speakingTime <= 0) return;
+
+    document.getElementById("timer-message").textContent = "";
+
+    speakingInterval = setInterval(function () {
+        speakingTime--;
+
+        let minutes = Math.floor(speakingTime / 60);
+        let seconds = speakingTime % 60;
+
+        document.getElementById("timer").textContent =
+            String(minutes).padStart(2, "0") + ":" +
+            String(seconds).padStart(2, "0");
+
+        if (speakingTime <= 0) {
+            clearInterval(speakingInterval);
+            speakingInterval = null;
+
+            document.getElementById("timer-message").textContent =
+                "Time is up! Great job!";
+        }
+    }, 1000);
+}
+
+function pauseTimer() {
+    clearInterval(speakingInterval);
+    speakingInterval = null;
+}
+
+function resetTimer() {
+    clearInterval(speakingInterval);
+    speakingInterval = null;
+    speakingTime = 60;
+
+    document.getElementById("timer").textContent = "01:00";
+    document.getElementById("timer-message").textContent = "";
+}
+
