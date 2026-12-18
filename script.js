@@ -121,4 +121,22 @@ function resetTimer() {
     document.getElementById("timer").textContent = "01:00";
     document.getElementById("timer-message").textContent = "";
 }
+function checkQuiz() {
+    const answer = document.querySelector(
+        'input[name="q1"]:checked'
+    );
+
+    const result = document.getElementById("quiz-result");
+
+    if (answer === null) {
+        result.textContent = "Please select an answer!";
+        return;
+    }
+
+    if (answer.value === "b") {
+        result.textContent = "Correct Answer! 🎉";
+    } else {
+        result.textContent = "Wrong Answer! Correct answer is B. Programming Language.";
+    }
+}
 
