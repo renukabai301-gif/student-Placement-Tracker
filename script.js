@@ -122,6 +122,7 @@ function resetTimer() {
     document.getElementById("timer-message").textContent = "";
 }
 
+
 function checkQuiz() {
     const answers = {
         q1: "b",
@@ -132,6 +133,7 @@ function checkQuiz() {
     };
 
     let score = 0;
+    let feedback = "";
 
     for (let question in answers) {
         const selected = document.querySelector(
@@ -140,9 +142,22 @@ function checkQuiz() {
 
         if (selected && selected.value === answers[question]) {
             score++;
+            feedback += question.toUpperCase() + ": Correct!<br>";
+        } else {
+            feedback += question.toUpperCase() +
+                ": Wrong. Correct answer: " +
+                answers[question].toUpperCase() + "<br>";
         }
     }
 
-    document.getElementById("quiz-result").textContent =
-        "Your Score: " + score + " / 5";
+    document.getElementById("quiz-result").innerHTML =
+        "Your Score: " + score + " / 5<br>" + feedback;
+
+    if (score === 5) {
+        document.getElementById("quiz-result").innerHTML +=
+            "Excellent! Perfect Score!";
+    } else {
+        document.getElementById("quiz-result").innerHTML +=
+            "Keep practicing. You can improve!";
+    }
 }
