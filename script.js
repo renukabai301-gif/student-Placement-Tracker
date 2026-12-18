@@ -1,4 +1,5 @@
 console.log("Welcome to Student Placement Tracker!");
+
 function updateProgress(skill) {
     const tasks = document.querySelectorAll(
         '.task[data-skill="' + skill + '"]'
@@ -14,24 +15,24 @@ function updateProgress(skill) {
 
     document.getElementById(skill + '-progress').textContent =
         percentage + '%';
+
     document.getElementById(skill + '-bar').value = percentage;
-    document.getElementById(skill + '-bar').value = percentage;
+
     const allTasks = document.querySelectorAll('.task');
 
-const allCompleted = Array.from(allTasks).filter(
-    task => task.checked
-).length;
+    const allCompleted = Array.from(allTasks).filter(
+        task => task.checked
+    ).length;
 
-const overallPercentage = Math.round(
-    (allCompleted / allTasks.length) * 100
-);
+    const overallPercentage = Math.round(
+        (allCompleted / allTasks.length) * 100
+    );
 
-document.getElementById('overall-progress').textContent =
-    overallPercentage + '%';
+    document.getElementById('overall-progress').textContent =
+        overallPercentage + '%';
 
-document.getElementById('overall-bar').value =
-    overallPercentage;
-    
+    document.getElementById('overall-bar').value =
+        overallPercentage;
 }
 
 document.querySelectorAll('.task').forEach(task => {
