@@ -188,3 +188,15 @@ function startQuizTimer() {
     }, 1000);
 }
 
+function resetQuiz() {
+    clearInterval(quizInterval);
+    quizInterval = null;
+
+    quizTime = 120;
+
+    document.getElementById("quiz-timer").textContent = "02:00";
+    document.getElementById("quiz-result").textContent = "";
+
+    document.getElementById("quiz-form").reset();
+}
+
