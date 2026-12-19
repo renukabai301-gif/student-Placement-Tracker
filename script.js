@@ -123,7 +123,11 @@ function resetTimer() {
 }
 
 
+
 function checkQuiz() {
+    clearInterval(quizInterval);
+    quizInterval = null;
+
     const answers = {
         q1: "b",
         q2: "b",
@@ -133,59 +137,33 @@ function checkQuiz() {
     };
 
     let score = 0;
-    let feedback = "";
+    let attempted = 0;
 
     for (let question in answers) {
         const selected = document.querySelector(
             'input[name="' + question + '"]:checked'
         );
 
-        if (selected && selected.value === answers[question]) {
-            score++;
-            feedback += question.toUpperCase() + ": Correct!<br>";
-        } else {
-            feedback += question.toUpperCase() +
-                ": Wrong. Correct answer: " +
-                answers[question].toUpperCase() + "<br>";
+        if (selected) {
+            attempted++;
+
+            if (selected.value === answers[question]) {
+                score++;
+            }
         }
     }
+
+    let wrong = attempted - score;
+    let percentage = Math.round((score / 5) * 100);
 
     document.getElementById("quiz-result").innerHTML =
-        "Your Score: " + score + " / 5<br>" + feedback;
-
-    if (score === 5) {
-        document.getElementById("quiz-result").innerHTML +=
-            "Excellent! Perfect Score!";
-    } else {
-        document.getElementById("quiz-result").innerHTML +=
-            "Keep practicing. You can improve!";
-    }
-}
-
-let quizTime = 120;
-let quizInterval = null;
-
-function startQuizTimer() {
-    if (quizInterval !== null || quizTime <= 0) return;
-
-    quizInterval = setInterval(function () {
-        quizTime--;
-
-        let minutes = Math.floor(quizTime / 60);
-        let seconds = quizTime % 60;
-
-        document.getElementById("quiz-timer").textContent =
-            String(minutes).padStart(2, "0") + ":" +
-            String(seconds).padStart(2, "0");
-
-        if (quizTime <= 0) {
-            clearInterval(quizInterval);
-            quizInterval = null;
-            checkQuiz();
-            document.getElementById("quiz-result").textContent +=
-                " Time is up!";
-        }
-    }, 1000);
+        "Quiz Performance Summary<br>" +
+        "Total Questions: 5<br>" +
+        "Attempted: " + attempted + "<br>" +
+        "Correct Answers: " + score + "<br>" +
+        "Wrong Answers: " + wrong + "<br>" +
+        "Unanswered: " + (5 - attempted) + "<br>" +
+        "Final Percentage: " + percentage + "%";
 }
 
 function resetQuiz() {
